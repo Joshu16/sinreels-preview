@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vista previa</title>
+  <style>
+    body { margin: 0; background: #000; color: #fff; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    header { padding: 14px 16px; border-bottom: 1px solid #222; font-weight: 700; }
+    article { padding: 12px 16px 18px; border-bottom: 1px solid #222; }
+    .media { height: 180px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: #1f2937; }
+    .reel .media { background: #4c1d2e; }
+    nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 16px 8px 22px; background: #000; border-top: 1px solid #222; }
+    nav a { color: #fff; text-decoration: none; font-size: 14px; }
+    #panel { display: none; padding: 16px; }
+    main { padding-bottom: 80px; }
+  </style>
+  <script src="cover.js"></script>
+</head>
+<body>
+  <header>Instagram</header>
+  <main id="feed">
+    <article id="photo">
+      <div>cuenta_foto</div>
+      <div class="media">Publicacion normal</div>
+      <p>Esta publicacion se puede ver.</p>
+    </article>
+    <article id="reel" class="reel">
+      <div>cuenta_reel</div>
+      <a href="demo.html?r=/reel/abc123"><div class="media">Reel del feed</div></a>
+      <span aria-label="Reel">Reel</span>
+    </article>
+  </main>
+  <section id="panel"></section>
+  <nav>
+    <a href="demo.html">Inicio</a>
+    <a href="demo.html?r=/explore/search">Buscar</a>
+    <a href="demo.html?r=/reels/" aria-label="Reels">Reels</a>
+    <a href="demo.html?r=/direct/inbox">Mensajes</a>
+    <a href="demo.html?r=/perfil">Perfil</a>
+  </nav>
+  <script>
+    function route() {
+      var r = new URLSearchParams(location.search).get("r") || "/";
+      var feed = document.getElementById("feed");
+      var panel = document.getElementById("panel");
+      feed.style.display = "none";
+      panel.style.display = "none";
+      if (r.indexOf("/direct") === 0) {
+        panel.style.display = "block";
+        panel.textContent = "Mensajes. Se pueden usar.";
+      } else if (r.indexOf("/explore") === 0) {
+        panel.style.display = "block";
+        panel.textContent = "Busqueda. Se puede usar.";
+      } else if (r.indexOf("/perfil") === 0) {
+        panel.style.display = "block";
+        panel.textContent = "Perfil. Se puede usar.";
+      } else {
+        feed.style.display = "block";
+      }
+    }
+    route();
+  </script>
+</body>
+</html>
